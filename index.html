@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie Application</title>
+    <style>
+        body{
+            text-align: center;
+            background:linear-gradient(45deg,coral,lightgreen,coral);
+            font-family: "Comic Sans MS",sans-serif;
+        }
+        h2{
+            background:linear-gradient(red,orange);
+            color: white;
+            padding: 10px;
+            width:800px;
+            margin:auto;
+            border-radius:10px;
+            box-shadow: 0 0 10px black;
+        }
+        table{ width:100%; }
+        img{
+            border-radius:10px;
+            box-shadow: 0 0 10px black;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        img:hover{ transform: scale(1.08); }
+        nav{
+            background: rgba(0,0,0,0.7);
+            padding: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav a{
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        nav a:hover{ color: orange; }
+        .footer{
+            background: linear-gradient(red,orange);
+            color: white;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        .footer h2{
+            width: 100%;
+            background: none;
+            box-shadow: none;
+        }
+        div{ margin-bottom: 30px; }
+        #zoom-modal{
+            display:none;
+            position:fixed;
+            top:0; left:0;
+            width:100%; height:100%;
+            background:rgba(0,0,0,0.85);
+            z-index:999;
+            cursor:pointer;
+        }
+        #zoom-img{
+            max-width:90%;
+            max-height:90%;
+            position:absolute;
+            top:50%; left:50%;
+            transform:translate(-50%,-50%);
+            border-radius:10px;
+            box-shadow: 0 0 30px white;
+        }
+        #close-btn{
+            position:fixed;
+            top:20px; right:30px;
+            color:white;
+            font-size:40px;
+            cursor:pointer;
+            z-index:1000;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#burger">Burgers</a>
+    <a href="#fries">Fries</a>
+    <a href="#healthy">Healthy</a>
+    <a href="#noodles">Noodles</a>
+    <a href="#juices">Juices</a>
+</nav>
+
+<div id="zoom-modal" onclick="closeZoom()">
+    <span id="close-btn">&times;</span>
+    <img id="zoom-img" src="" alt="Zoomed Image">
+</div>
+
+<div id="home">
+    <h1>
+        <span style="color:red">YUMMY</span>
+        <span style="color:yellow">FOODIES</span>
+    </h1>
+    <h2>Welcome To Yummy Foodies</h2>
+    <p>Enjoy a variety of easy, delicious recipes for burgers, fries, healthy, noodles, and sweet treats that are perfect for family meals or casual entertaining.</p>
+    <table>
+        <tr>
+            <td><img src="main-1.jpeg" alt="Noodles" width="400" height="300" onclick="openZoom(this)"></td>
+            <td><img src="main-2.jpeg" alt="Delicious Ingredients" width="400" height="300" onclick="openZoom(this)"></td>
+        </tr>
+        <tr>
+            <td>Noodles</td>
+            <td>Delicious Ingredients</td>
+        </tr>
+    </table>
+    <p>The Foodies Garden in Bettahalsur, North Bengaluru is known for its diverse vegetarian menu, fresh ingredients, and flavorful dishes that appeal to food enthusiasts.</p>
+</div>
+
+<div id="burger">
+    <h2>Burger Collection</h2>
+    <p>The Burger Collection celebrates contemporary art's potential to interrogate material form, social narratives, and conceptual frameworks.</p>
+    <table>
+        <tr>
+            <td><img src="main-3.jpeg" alt="Cheese Burger" width="300" height="200" onclick="openZoom(this)"></td>
+            <td><img src="main-4.jpeg" alt="Veg Burger" width="300" height="200" onclick="openZoom(this)"></td>
+            <td><img src="main-5.jpeg" alt="Cheesy Fries Burger" width="300" height="200" onclick="openZoom(this)"></td>
+            <td><img src="main-6.jpeg" alt="Smash Burger" width="300" height="200" onclick="openZoom(this)"></td>
+        </tr>
+        <tr>
+            <td>Cheese Burger</td>
+            <td>Veg Burger</td>
+            <td>Cheesy Fries Burger</td>
+            <td>Smash Burger</td>
+        </tr>
+    </table>
+</div>
+
+<div id="fries">
+    <h2>Fire and Ice With our Fries</h2>
+    <p>The Foodies Garden offers a variety of vegetarian dishes, combining hot and cold flavor profiles served with fries.</p>
+    <table>
+        <tr>
+            <td><img src="main-7.jpeg" alt="Veg Fries" width="300" height="200" onclick="openZoom(this)"></td>
+            <td><img src="main-8.jpeg" alt="Fast-Food Combo" width="300" height="200" onclick="openZoom(this)"></td>
+            <td><img src="main-9.jpeg" alt="Grilled Chicken Sandwich" width="300" height="200" onclick="openZoom(this)"></td>
+            <td><img src="main-10.jpeg" alt="Crispy Golden Fries" width="300" height="200" onclick="openZoom(this)"></td>
+        </tr>
+        <tr>
+            <td>Veg Fries</td>
+            <td>Fast-Food Combo</td>
+            <td>Grilled Chicken Sandwich</td>
+            <td>Crispy Golden Fries</td>
+        </tr>
+    </table>
+    <p>While this specific dish is not explicitly detailed, it is likely a specialty or fusion item combining hot and cold flavor profiles served with fries.</p>
+</div>
+
+<div id="healthy">
+    <h2>Eat Healthy and Stay Healthy</h2>
+    <p>Bangalore offers a vibrant array of healthy and organic dining options to support a nutritious lifestyle.</p>
+    <table>
+        <tr>
+            <td><img src="main-11.jpeg" alt="Fried Rice" width="300" height="200" onclick="openZoom(this)"></td>
+            <td><img src="main-12.jpeg" alt="Nutritious Food" width="300" height="200" onclick="openZoom(this)"></td>
+            <td><img src="main-13.jpeg" alt="Healthy Diet Food" width="300" height="200" onclick="openZoom(this)"></td>
+            <td><img src="main-14.jpeg" alt="Healthy Snacks" width="300" height="200" onclick="openZoom(this)"></td>
+        </tr>
+        <tr>
+            <td>Fried Rice</td>
+            <td>Nutritious Food</td>
+            <td>Healthy Diet Food</td>
+            <td>Healthy Snacks</td>
+        </tr>
+    </table>
+    <p>Choose organic and minimally processed foods. Include plant-based meals to balance your diet.</p>
+</div>
+
+<div id="noodles">
+    <h2>Do Google and Eat Noodles</h2>
+    <p>Bengaluru offers a variety of excellent noodle spots, from trendy Pan-Asian cafes to authentic Japanese ramen bars.</p>
+    <table>
+        <tr>
+            <td><img src="main-15.jpeg" alt="Noodles Soup" width="300" height="200" onclick="openZoom(this)"></td>
+            <td><img src="main-16.jpeg" alt="Veg Noodles" width="300" height="200" onclick="openZoom(this)"></td>
+            <td><img src="main-17.jpeg" alt="Green Leafed Noodles" width="300" height="200" onclick="openZoom(this)"></td>
+            <td><img src="main-18.jpeg" alt="Noodles Pasta" width="300" height="200" onclick="openZoom(this)"></td>
+        </tr>
+        <tr>
+            <td>Noodles Soup</td>
+            <td>Veg Noodles</td>
+            <td>Green Leafed Noodles</td>
+            <td>Noodles Pasta</td>
+        </tr>
+    </table>
+    <p>These venues offer a mix of casual and fine-dining experiences, covering Pan-Asian, Chinese, Thai, and Japanese noodles.</p>
+</div>
+
+<div id="juices">
+    <h2>Enjoy the Juices</h2>
+    <p>Bangalore offers both delightful juice cuisine in top restaurants for a memorable experience.</p>
+    <table>
+        <tr>
+            <td><img src="main-19.jpeg" alt="Vegetable Juice" width="300" height="200" onclick="openZoom(this)"></td>
+            <td><img src="main-20.jpeg" alt="Pineapple Juice" width="300" height="200" onclick="openZoom(this)"></td>
+            <td><img src="main-21.jpeg" alt="Sattu Drink" width="300" height="200" onclick="openZoom(this)"></td>
+            <td><img src="main-22.jpeg" alt="Orange Juice" width="300" height="200" onclick="openZoom(this)"></td>
+        </tr>
+        <tr>
+            <td>Vegetable Juice</td>
+            <td>Pineapple Juice</td>
+            <td>Sattu Drink</td>
+            <td>Orange Juice</td>
+        </tr>
+    </table>
+</div>
+
+<div>
+    <h2>Copyright &copy; 2026 Yummy Foodies Restaurants</h2>
+    <p>All Rights Reserved</p>
+    <p>Developed By Siva Teja Reddy</p>
+    <p>sivatejareddy27@gmail.com</p>
+</div>
+
+<script>
+    function openZoom(img) {
+        document.getElementById("zoom-img").src = img.src;
+        document.getElementById("zoom-modal").style.display = "block";
+    }
+    function closeZoom() {
+        document.getElementById("zoom-modal").style.display = "none";
+    }
+    document.addEventListener("keydown", function(e) {
+        if(e.key === "Escape") closeZoom();
+    });
+</script>
+
+</body>
+</html>
