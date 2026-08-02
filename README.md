@@ -15,6 +15,9 @@ A Foodie Web Application built with HTML and CSS featuring Burgers, Fries, Healt
 - HTML
 - CSS
 - Bootstrap
-- 
+
+## Live Demo
+https://foodie-application25.netlify.app/
+
 ## Developed By
 Siva Teja Reddy
